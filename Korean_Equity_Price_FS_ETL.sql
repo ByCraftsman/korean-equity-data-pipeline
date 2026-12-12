@@ -37,7 +37,7 @@ create table kor_fs
     종목코드 varchar(6),
     공시구분 varchar(1),
     primary key(계정, 기준일, 종목코드, 공시구분)
-)
+);
 
 select * from kor_fs;
 
