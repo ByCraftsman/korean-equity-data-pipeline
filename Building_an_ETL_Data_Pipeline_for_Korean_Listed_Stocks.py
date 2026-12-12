@@ -37,6 +37,7 @@ print(biz_day) #이렇게 추출한 날짜 데이터로 기초적인 자동화�
 
 
 
+"""
 # This code previously worked as an automated KRX data extractor.
 # However, as of 2025-12-27, KRX requires authenticated login to download files,
 # which prevents programmatic access via HTTP requests.
@@ -66,17 +67,17 @@ print(otp_stk)
 down_url = 'http://data.krx.co.kr/comm/fileDn/download_csv/download.cmd'
 
 #이 코드를 실행해보면, permission이 없다고 할것이다. (예전까지는 됐었는데 이제는 안됨.)
-#차선책으로 Selenium으로 자동화를 해보려고 하였으나 개발자도구의 접근까지 막혀 있기 때문에,
-#현재로서는 이게 자동화가 가능한지 모르겠음. 
+#차선책으로 Selenium으로 자동화를 해보려고 하였으나 실패하였음.
 down_sector_stk = rq.post(down_url, {'code': otp_stk}, headers=headers)
 down_sector_stk.content
 sector_stk = pd.read_csv(BytesIO(down_sector_stk.content), encoding='EUC-KR')
 sector_stk.head()
+"""
 
 
 
 
-#때문에 어쩔 수 없이 데이터를 직접 받아와서 처리하였음.
+#원래 있던 코드가 작동하지 않아서 데이터를 직접 받아와서 처리하였음.
 krx_kospi = pd.read_excel(r"C:\Users\minec\OneDrive\바탕 화면\파이썬 엑셀파일\코스피_업종분류현황.xlsx", sheet_name='Sheet1')
 krx_kosdaq = pd.read_excel(r"C:\Users\minec\OneDrive\바탕 화면\파이썬 엑셀파일\코스닥_업종분류현황.xlsx", sheet_name='Sheet1')
 
