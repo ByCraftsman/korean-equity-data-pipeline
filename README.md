@@ -24,8 +24,8 @@ The script also collects WICS sector membership from WISEindex. It assigns the s
 
 The second script selects common stocks from the latest `kor_ticker` snapshot.
 
-- **Naver Finance.** The script requests daily open, high, low, close, and volume data for a five-year window ending on the run date. It relies on Naver's price adjustments to limit return distortions from stock splits and reverse splits. The pipeline does not independently verify those adjustments.
-- **FnGuide.** The script reads financial statements directly from HTML tables, filters annual columns by each company's fiscal year-end month, and reshapes the data into long format. Each row in `kor_fs` holds one account value for a stock, period end, and reporting frequency (`y` for annual or `q` for quarterly).
+- **Naver Finance.** The script specifies the stock code and date range in a single HTTP GET request to retrieve daily open, high, low, close, and volume data for a five-year window ending on the run date. It relies on Naver's price adjustments to limit return distortions from stock splits and reverse splits. The pipeline does not independently verify those adjustments.
+- **FnGuide.** The financial statements use a consistent layout with accounts in rows and reporting periods in columns. This makes the extraction code easier to maintain and lets pandas read the tables directly without browser automation. The script filters annual columns by each company's fiscal year-end month and reshapes the data into long format. Each row in `kor_fs` holds one account value for a stock, period end, and reporting frequency (`y` for annual or `q` for quarterly).
 
 ### 3. Valuation indicators
 
