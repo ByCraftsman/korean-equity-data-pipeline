@@ -70,7 +70,7 @@ python -m pip install pandas numpy requests beautifulsoup4 lxml openpyxl python-
 Run the SQL files in order to create `stock_db` and its tables.
 
 1. [Stocks and sectors](./Building_an_ETL_Data_Pipeline_for_Korean_Listed_Stocks.sql)
-2. [Prices and financial statements](./Korean_Equity_Price_FS_ETL.sql) — before running this file, add a semicolon after the closing parenthesis of `CREATE TABLE kor_fs`.
+2. [Prices and financial statements](./Korean_Equity_Price_FS_ETL.sql)
 3. [Valuation indicators](./Generate_Value_Factors.sql)
 
 Create a local `.env` file and update `dotenv_path` in all three scripts to point to it.
