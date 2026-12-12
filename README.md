@@ -93,7 +93,7 @@ Download the three KRX Excel files for the same business date. Verify that the d
 - `코스닥_업종분류현황.xlsx`
 - `PER,PBR,배당수익률(개별종목).xlsx`
 
-In the first script, update the three `pd.read_excel()` paths and check the worksheet names (`Sheet1` by default). Comment out the legacy KRX download block from `gen_otp_url` through `sector_stk.head()`. It runs before the Excel imports and can fail when KRX requires login.
+In the first script, update the three `pd.read_excel()` paths and check the worksheet names (`Sheet1` by default).
 
 ### 3. Run the scripts in order
 
