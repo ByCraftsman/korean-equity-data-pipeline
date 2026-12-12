@@ -5,20 +5,6 @@ import pymysql
 from dotenv import load_dotenv
 from sqlalchemy import create_engine
 
-"""
-연간 재무제표 기준으로 지표를 산출할 경우, 다음 연간 보고서가 공시되기 전까지 정보가 갱신되지 않는 한계가 있다.
-
-이를 보완하기 위해 분기 재무제표를 사용하며, 최근 4개 분기 실적을 합산하는 TTM(Trailing Twelve Months) 방식을 적용하였다.
-
-기본적인 가치 지표의 산출을 목표로 하기 때문에, 부수적으로 발생하는 문제점은 고려하지 않도록 한다.
-
-[Limitations]
-
-1. 재무제표 발표일(공시일)을 고려하지 않고 기준일 기준으로 계산하였다.
-2. 시가총액 기준일과 재무제표 기준일 간 불일치가 발생할 수 있다.
-3. 자본(Stock 계정)은 4개 분기 단순 평균으로 근사하였다.
-"""
-
 # 환경변수 로드
 dotenv_path = r"C:\Users\minec\OneDrive\바탕 화면\python-code\.env"
 load_dotenv(dotenv_path)
